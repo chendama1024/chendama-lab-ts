@@ -1,0 +1,39 @@
+{
+  "name": "chendama-lab-ts",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev -p 20090",
+    "build": "next build",
+    "start": "next start -p 20090",
+    "lint": "next lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@ant-design/nextjs-registry": "^1.3.0",
+    "@prisma/client": "^6.19.1",
+    "@types/node": "^25.0.7",
+    "@types/react": "^19.2.8",
+    "antd": "^6.2.0",
+    "bcryptjs": "^3.0.3",
+    "dayjs": "^1.11.19",
+    "jose": "^6.1.3",
+    "next": "^16.1.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/bcryptjs": "^2.4.6",
+    "postcss": "^8.5.6",
+    "prisma": "^6.19.2",
+    "tailwindcss": "^4.1.18",
+    "tsx": "^4.19.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  /* 主题色 - 专业的青绿色系 */
+  --color-primary: #2A9D8F;
+  --color-primary-dark: #238B7E;
+  --color-primary-light: #3DB4A5;
+}
+
+/* 代码块样式 */
+.prose pre {
+  background: #1E293B !important;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.prose code {
+  background: #F1F5F9;
+  color: #0F172A;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.prose pre code {
+  background: transparent;
+  color: #E2E8F0;
+  padding: 0;
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 选中文字颜色 */
+::selection {
+  background: rgba(42, 157, 143, 0.2);
+  color: inherit;
+}

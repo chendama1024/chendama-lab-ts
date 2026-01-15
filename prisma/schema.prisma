@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+/// 用户表
+model User {
+  id        String    @id @default(cuid()) /// 用户ID
+  email     String    @unique /// 邮箱地址
+  phone     String?   @unique /// 手机号码
+  username  String    /// 用户名
+  password  String    /// 密码(加密存储)
+  role      Role      @default(USER) /// 用户角色
+  status    Status    @default(ACTIVE) /// 用户状态
+  articles  Article[] /// 用户发布的文章
+  createdAt DateTime  @default(now()) @map("created_at") /// 创建时间
+  updatedAt DateTime  @updatedAt @map("updated_at") /// 更新时间
+  deletedAt DateTime? @map("deleted_at") /// 删除时间(软删除)
+
+  @@map("users")
+}
+
+/// 分类表
+model Category {
+  id        String    @id @default(cuid()) /// 分类ID
+  name      String    /// 分类名称
+  slug      String    @unique /// 分类别名(URL友好)
+  articles  Article[] /// 该分类下的文章
+  createdAt DateTime  @default(now()) @map("created_at") /// 创建时间
+  updatedAt DateTime  @updatedAt @map("updated_at") /// 更新时间
+  deletedAt DateTime? @map("deleted_at") /// 删除时间(软删除)
+
+  @@map("categories")
+}
+
+/// 文章表
+model Article {
+  id          String        @id @default(cuid()) /// 文章ID
+  title       String        /// 文章标题
+  slug        String        @unique /// 文章别名(URL友好)
+  content     String        /// 文章内容
+  excerpt     String?       /// 文章摘要
+  status      ArticleStatus @default(DRAFT) /// 文章状态
+  viewCount   Int           @default(0) @map("view_count") /// 浏览次数
+  author      User          @relation(fields: [authorId], references: [id]) /// 作者
+  authorId    String        @map("author_id") /// 作者ID
+  category    Category?     @relation(fields: [categoryId], references: [id]) /// 所属分类
+  categoryId  String?       @map("category_id") /// 分类ID
+  createdAt   DateTime      @default(now()) @map("created_at") /// 创建时间
+  updatedAt   DateTime      @updatedAt @map("updated_at") /// 更新时间
+  publishedAt DateTime?     @map("published_at") /// 发布时间
+  deletedAt   DateTime?     @map("deleted_at") /// 删除时间(软删除)
+
+  @@map("articles")
+}
+
+/// 用户角色
+enum Role {
+  ADMIN /// 管理员
+  USER  /// 普通用户
+}
+
+/// 用户状态
+enum Status {
+  ACTIVE   /// 正常
+  DISABLED /// 禁用
+}
+
+/// 文章状态
+enum ArticleStatus {
+  DRAFT     /// 草稿
+  PUBLISHED /// 已发布
+}

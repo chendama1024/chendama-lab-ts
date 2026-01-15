@@ -1,0 +1,221 @@
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ============================================
+# Next.js
+# ============================================
+.next/
+out/
+dist/
+build/
+.vercel
+
+# Next.js cache
+.next/cache/
+
+# ============================================
+# Environment Variables
+# ============================================
+.env
+.env*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+.env.test
+
+# ============================================
+# Testing
+# ============================================
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ============================================
+# IDEs and Editors
+# ============================================
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains IDEs (WebStorm, IntelliJ, etc.)
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================
+# Operating System Files
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ============================================
+# Prisma
+# ============================================
+/app/generated/prisma
+prisma/migrations/*_backup
+*.db
+*.db-journal
+/generated/prisma
+# ============================================
+# TypeScript
+# ============================================
+*.tsbuildinfo
+next-env.d.ts
+
+# ============================================
+# Build Artifacts
+# ============================================
+.turbo/
+*.tgz
+.cache/
+.parcel-cache/
+.docusaurus/
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.temp
+
+# ============================================
+# Security & Sensitive Data
+# ============================================
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Credentials
+credentials.json
+service-account.json
+firebase-adminsdk.json
+
+# SSH keys
+id_rsa
+id_dsa
+*.ppk
+
+# ============================================
+# Database
+# ============================================
+*.sqlite
+*.sqlite3
+*.db
+
+# MySQL dumps
+*.sql.gz
+
+# ============================================
+# Media & Assets (optional - uncomment if needed)
+# ============================================
+# uploads/
+# user_uploads/
+# public/uploads/
+
+# ============================================
+# Documentation Build
+# ============================================
+.docz/
+.storybook-out/
+storybook-static/
+
+# ============================================
+# Misc
+# ============================================
+.eslintcache
+.stylelintcache
+*.seed
+*.pid
+*.pid.lock
+
+# Local development
+.local/
+
+# Debug
+debug.log
+trace.log
+
+/public/uploads/
