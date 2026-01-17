@@ -31,6 +31,7 @@ build/
 .env.production.local
 .env.production
 .env.test
+.env.prod
 
 # ============================================
 # Testing
@@ -219,3 +220,6 @@ debug.log
 trace.log
 
 /public/uploads/
+
+# 个人文档
+/docs/mynote
