@@ -135,6 +135,8 @@ prisma/migrations/*_backup
 *.db
 *.db-journal
 /generated/prisma
+# Prisma 7 generated client
+/src/generated/prisma
 # ============================================
 # TypeScript
 # ============================================

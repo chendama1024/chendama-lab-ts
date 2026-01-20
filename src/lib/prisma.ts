@@ -1,4 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import "dotenv/config";
+import { PrismaClient } from "@/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrismaClient> | undefined;
@@ -6,10 +8,16 @@ const globalForPrisma = globalThis as unknown as {
 
 /**
  * 创建带软删除扩展的 Prisma 客户端
- * Prisma 6.x 使用 $extends 代替 $use 中间件
+ * Prisma 7.x 使用驱动适配器连接数据库
  */
 function createPrismaClient() {
-  const client = new PrismaClient();
+  // 创建 PostgreSQL 适配器
+  const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL!,
+  });
+
+  // 使用适配器创建 PrismaClient
+  const client = new PrismaClient({ adapter });
 
   // 使用 Prisma 扩展实现软删除
   const extendedClient = client.$extends({

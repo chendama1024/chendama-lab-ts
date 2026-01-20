@@ -1,4 +1,4 @@
-import { Role, Status, ArticleStatus } from "@prisma/client";
+import { Role, Status, ArticleStatus } from "@/generated/prisma/client";
 
 export type { Role, Status, ArticleStatus };
 
