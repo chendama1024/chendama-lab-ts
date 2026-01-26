@@ -30,7 +30,7 @@ export async function setTokenCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(TOKEN_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.USE_SECURE_COOKIES === "true",
     sameSite: "lax",
     maxAge: TOKEN_MAX_AGE,
     path: "/",
