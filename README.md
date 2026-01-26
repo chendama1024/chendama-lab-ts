@@ -21,7 +21,7 @@
 - **框架**: [Next.js 16](https://nextjs.org/) (App Router)
 - **语言**: [TypeScript](https://www.typescriptlang.org/)
 - **数据库**: [PostgreSQL](https://www.postgresql.org/)
-- **ORM**: [Prisma 6](https://www.prisma.io/)
+- **ORM**: [Prisma 7.X](https://www.prisma.io/)
 - **UI 组件**: [Ant Design 6](https://ant.design/)
 - **样式**: [Tailwind CSS 4](https://tailwindcss.com/)
 - **认证**: JWT (使用 [jose](https://github.com/panva/jose))
